@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Üniversite Yönetim</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <button class="toggle-btn" id="toggleSidebar">☰</button>
+            </div>
+            <ul class="menu-list">
+                <li><a href="#dashboard" data-page="dashboard">  Ana Sayfa</a></li>
+                <li><a href="#bolumler" data-page="bolumler">  Bölümler</a></li>
+                <li><a href="#ogrenciler" data-page="ogrenciler">  Öğrenciler</a></li>
+                <li><a href="#ogretmenler" data-page="ogretmenler">  Öğretim Görevlileri</a></li>
+                <li><a href="#dersler" data-page="dersler">  Dersler</a></li>
+                <li><a href="#derslik" data-page="derslik">  Derslikler</a></li>
+                <li><a href="#sinav" data-page="sinav">  Sınavlar</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="user-info">
+                    <span id="userName">Admin</span>
+                    <button class="logout-btn" id="logoutBtn"> Çıkış</button>
+                </div>
+            </header>
+
+            <div class="content-area" id="contentArea">
+                <!-- Dinamik içerik buraya yüklenecek -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
