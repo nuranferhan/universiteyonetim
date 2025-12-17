@@ -160,48 +160,58 @@ CREATE TABLE Derslik (
 GO
 
 -- ============================================
--- STORED PROCEDURE: Başarı ve Harf Notu Hesaplama
+-- STORED PROCEDURE: Başarı ve Harf Notu Hesaplama 
 -- ============================================
 CREATE PROCEDURE sp_HesaplaNotlar
     @not_id INT
 AS
 BEGIN
-    DECLARE @vize FLOAT, @final FLOAT, @butunleme FLOAT;
-    DECLARE @basari FLOAT, @harf NVARCHAR(2);
+    BEGIN TRANSACTION;
     
-    SELECT @vize = vize_notu, @final = final_notu, @butunleme = butunleme_notu
-    FROM Notlar
-    WHERE not_id = @not_id;
-    
-    IF @final IS NOT NULL AND @final < 30 AND @butunleme IS NOT NULL
-    BEGIN
-        SET @basari = (@vize * 0.4) + (@butunleme * 0.6);
-    END
-    ELSE IF @final IS NOT NULL AND @vize IS NOT NULL
-    BEGIN
-        SET @basari = (@vize * 0.4) + (@final * 0.6);
-    END
-    ELSE
-    BEGIN
-        SET @basari = NULL;
-    END
-    
-    IF @basari IS NOT NULL
-    BEGIN
-        IF @basari >= 90 SET @harf = 'AA';
-        ELSE IF @basari >= 85 SET @harf = 'BA';
-        ELSE IF @basari >= 80 SET @harf = 'BB';
-        ELSE IF @basari >= 75 SET @harf = 'CB';
-        ELSE IF @basari >= 70 SET @harf = 'CC';
-        ELSE IF @basari >= 65 SET @harf = 'DC';
-        ELSE IF @basari >= 60 SET @harf = 'DD';
-        ELSE IF @basari >= 50 SET @harf = 'FD';
-        ELSE SET @harf = 'FF';
-    END
-    
-    UPDATE Notlar
-    SET basari_notu = @basari, harf_notu = @harf
-    WHERE not_id = @not_id;
+    BEGIN TRY
+        DECLARE @vize FLOAT, @final FLOAT, @butunleme FLOAT;
+        DECLARE @basari FLOAT, @harf NVARCHAR(2);
+        
+        SELECT @vize = vize_notu, @final = final_notu, @butunleme = butunleme_notu
+        FROM Notlar
+        WHERE not_id = @not_id;
+        
+        IF @final IS NOT NULL AND @final < 30 AND @butunleme IS NOT NULL
+        BEGIN
+            SET @basari = (@vize * 0.4) + (@butunleme * 0.6);
+        END
+        ELSE IF @final IS NOT NULL AND @vize IS NOT NULL
+        BEGIN
+            SET @basari = (@vize * 0.4) + (@final * 0.6);
+        END
+        ELSE
+        BEGIN
+            SET @basari = NULL;
+        END
+        
+        IF @basari IS NOT NULL
+        BEGIN
+            IF @basari >= 90 SET @harf = 'AA';
+            ELSE IF @basari >= 85 SET @harf = 'BA';
+            ELSE IF @basari >= 80 SET @harf = 'BB';
+            ELSE IF @basari >= 75 SET @harf = 'CB';
+            ELSE IF @basari >= 70 SET @harf = 'CC';
+            ELSE IF @basari >= 65 SET @harf = 'DC';
+            ELSE IF @basari >= 60 SET @harf = 'DD';
+            ELSE IF @basari >= 50 SET @harf = 'FD';
+            ELSE SET @harf = 'FF';
+        END
+        
+        UPDATE Notlar
+        SET basari_notu = @basari, harf_notu = @harf
+        WHERE not_id = @not_id;
+        
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
 END;
 GO
 
@@ -539,4 +549,3 @@ INSERT INTO Notlar (ders_id, ogrenci_id, ogretmen_id, akademik_yil, donem, vize_
 (2, 2, 2, '2024-2025', 'Güz', 50, 28, 55);
 
 GO
-
